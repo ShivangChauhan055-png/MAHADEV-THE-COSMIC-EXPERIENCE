@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type CameraPreset = 'cosmic' | 'trishul' | 'linga'
+export type CameraPreset = 'cosmic' | 'fullBody' | 'face' | 'trishul' | 'linga'
 
 interface CosmicState {
   isLoaded: boolean
@@ -21,7 +21,7 @@ export const useCosmicStore = create<CosmicState>((set) => ({
   loadingProgress: 0,
   audioEnabled: false,
   autoRotate: true,
-  cameraPreset: 'cosmic',
+  cameraPreset: 'fullBody',
 
   setLoaded: (v) => set({ isLoaded: v }),
   setLoadingProgress: (v) => set({ loadingProgress: v }),

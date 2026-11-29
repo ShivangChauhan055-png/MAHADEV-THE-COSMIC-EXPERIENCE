@@ -8,16 +8,24 @@ import { useCosmicStore, CameraPreset } from '../../store/useCosmicStore'
 
 const PRESET_CONFIGS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
   cosmic: {
-    pos: [0, 2, 14],
-    target: [0, 0, 0],
+    pos: [0, 8, 26],
+    target: [0, 1.5, 0],
+  },
+  fullBody: {
+    pos: [0, 1.8, 9.2],
+    target: [0, 1.2, 0],
+  },
+  face: {
+    pos: [0, 2.7, 3.8],
+    target: [0, 2.6, 0],
   },
   trishul: {
-    pos: [0, 4.2, 5.5],
-    target: [0, 4.2, 0],
+    pos: [2.8, 2.8, 5.2],
+    target: [2.6, 2.5, 0],
   },
   linga: {
-    pos: [18, -1, 7],
-    target: [18, -2.5, 0],
+    pos: [18, -1, 7.5],
+    target: [18, -2, 0],
   },
 }
 
@@ -30,11 +38,11 @@ export default function CameraController() {
   const hasRevealed = useRef(false)
   const isTransitioning = useRef(false)
 
-  // Initial pre-load camera position
+  // Initial pre-load camera position high in deep space
   useEffect(() => {
     if (!hasRevealed.current) {
-      camera.position.set(0, 16, 42)
-      camera.lookAt(0, 0, 0)
+      camera.position.set(0, 18, 45)
+      camera.lookAt(0, 2, 0)
     }
   }, [camera])
 
@@ -48,12 +56,12 @@ export default function CameraController() {
         controlsRef.current.enabled = false
       }
 
-      const targetPos = PRESET_CONFIGS.cosmic.pos
-      const lookTarget = PRESET_CONFIGS.cosmic.target
+      const targetPos = PRESET_CONFIGS.fullBody.pos
+      const lookTarget = PRESET_CONFIGS.fullBody.target
 
       const lookObj = {
         x: 0,
-        y: 4,
+        y: 6,
         z: 0,
       }
 
@@ -71,7 +79,7 @@ export default function CameraController() {
         x: targetPos[0],
         y: targetPos[1],
         z: targetPos[2],
-        duration: 2.8,
+        duration: 3.0,
         ease: 'power3.out',
       })
       .to(
@@ -80,7 +88,7 @@ export default function CameraController() {
           x: lookTarget[0],
           y: lookTarget[1],
           z: lookTarget[2],
-          duration: 2.8,
+          duration: 3.0,
           ease: 'power3.out',
           onUpdate: () => {
             if (isTransitioning.current) {
@@ -148,8 +156,8 @@ export default function CameraController() {
       // Gentle floating before loading screen fades
       const t = clock.elapsedTime
       camera.position.x = Math.sin(t * 0.1) * 3
-      camera.position.y = 16 + Math.cos(t * 0.08) * 1.5
-      camera.lookAt(0, 0, 0)
+      camera.position.y = 18 + Math.cos(t * 0.08) * 1.5
+      camera.lookAt(0, 2, 0)
     }
   })
 
@@ -159,12 +167,12 @@ export default function CameraController() {
       enabled={isLoaded}
       enableDamping
       dampingFactor={0.06}
-      minDistance={3.5}
-      maxDistance={65}
-      maxPolarAngle={Math.PI * 0.82}
-      minPolarAngle={Math.PI * 0.15}
+      minDistance={2.5}
+      maxDistance={70}
+      maxPolarAngle={Math.PI * 0.84}
+      minPolarAngle={Math.PI * 0.12}
       autoRotate={isLoaded && autoRotate && !isTransitioning.current}
-      autoRotateSpeed={0.45}
+      autoRotateSpeed={0.35}
       makeDefault
     />
   )

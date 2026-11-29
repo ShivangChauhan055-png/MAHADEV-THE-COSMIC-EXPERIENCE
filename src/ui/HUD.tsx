@@ -18,8 +18,10 @@ export default function HUD() {
   }
 
   const presets: { id: CameraPreset; label: string }[] = [
+    { id: 'fullBody', label: 'Full Body' },
+    { id: 'face', label: 'Face Close-up' },
     { id: 'cosmic', label: 'Cosmic View' },
-    { id: 'trishul', label: 'Trishul Focus' },
+    { id: 'trishul', label: 'Trishul' },
     { id: 'linga', label: 'Shivalinga' },
   ]
 
@@ -33,7 +35,7 @@ export default function HUD() {
           <span className="hud-om">ॐ</span>
           <div>
             <h2 className="hud-title">MAHADEV</h2>
-            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 1</span>
+            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 2</span>
           </div>
         </div>
 
@@ -52,7 +54,7 @@ export default function HUD() {
       {/* ── Bottom Controls ── */}
       <footer className="hud-bottom">
         <div className="hud-hint">
-          <span>✦ Drag to explore 360° • Scroll to zoom</span>
+          <span>✦ Drag to explore 360° • Scroll to zoom • Select camera views</span>
         </div>
 
         <div className="hud-controls">

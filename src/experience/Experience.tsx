@@ -2,7 +2,8 @@ import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Preload } from '@react-three/drei'
 import CosmicEnvironment from './scene/CosmicEnvironment'
-import DivinePlaceholder from './scene/DivinePlaceholder'
+import KailashEnvironment from './scene/KailashEnvironment'
+import ShivaModel from './scene/ShivaModel'
 import CosmicDust from './particles/CosmicDust'
 import CosmicFX from './postprocessing/CosmicFX'
 import CameraController from './camera/CameraController'
@@ -17,10 +18,10 @@ export default function Experience() {
         stencil: false,
       }}
       camera={{
-        fov: 60,
+        fov: 55,
         near: 0.1,
         far: 2000,
-        position: [0, 0, 15],
+        position: [0, 8, 30],
       }}
       dpr={[1, 2]}
       style={{
@@ -30,15 +31,20 @@ export default function Experience() {
       }}
     >
       <Suspense fallback={null}>
-        {/* Scene */}
+        {/* Cosmic & Himalayan Environment */}
         <CosmicEnvironment />
-        <DivinePlaceholder />
+        <KailashEnvironment />
+
+        {/* Central Hero Character & Divine Attributes */}
+        <ShivaModel />
+
+        {/* Dynamic Celestial Particles */}
         <CosmicDust />
 
-        {/* Camera */}
+        {/* Camera with 5 Presets & Smooth GSAP Controls */}
         <CameraController />
 
-        {/* Post-processing */}
+        {/* Cinematic Post-Processing */}
         <CosmicFX />
 
         <Preload all />
