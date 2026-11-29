@@ -1,12 +1,12 @@
 import React, { useEffect, useCallback } from 'react'
 import { useCosmicStore } from '../store/useCosmicStore'
-import { DIVINE_ELEMENTS, DivineElementId } from '../data/divineElements'
+import { DIVINE_ELEMENTS } from '../data/divineElements'
 
 export default function DivineInfoPanel() {
   const activeElement = useCosmicStore((s) => s.activeElement)
   const isInfoPanelOpen = useCosmicStore((s) => s.isInfoPanelOpen)
   const closeInfoPanel = useCosmicStore((s) => s.closeInfoPanel)
-  const setCameraPreset = useCosmicStore((s) => s.setCameraPreset)
+  const triggerFocusElement = useCosmicStore((s) => s.triggerFocusElement)
 
   // Close with Escape key
   const handleKeyDown = useCallback(
@@ -28,17 +28,11 @@ export default function DivineInfoPanel() {
   const data = DIVINE_ELEMENTS[activeElement]
   if (!data) return null
 
-  // Clean Focus View handler (aligns camera preset, prepped for Milestone 4)
+  // Focus View handler: triggers smooth cinematic camera flight in CameraController
   const handleFocusView = (e: React.MouseEvent) => {
     e.stopPropagation()
-    if (activeElement === 'trishul') {
-      setCameraPreset('trishul')
-    } else if (activeElement === 'linga') {
-      setCameraPreset('linga')
-    } else if (activeElement === 'trinetra' || activeElement === 'chandra') {
-      setCameraPreset('face')
-    } else if (activeElement === 'vasuki') {
-      setCameraPreset('fullBody')
+    if (activeElement) {
+      triggerFocusElement(activeElement)
     }
   }
 

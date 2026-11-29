@@ -509,8 +509,8 @@ function OrbitingShivalinga() {
   })
 
   return (
-    <group ref={groupRef}>
-      <group position={[18, -2, 0]}>
+    <group ref={groupRef} name="shivalinga-orbit-pivot">
+      <group name="orbiting-shivalinga" position={[18, -2, 0]}>
         {/* Pitha (base) */}
         <mesh position={[0, -0.6, 0]}>
           <cylinderGeometry args={[0.6, 0.7, 0.4, 32]} />

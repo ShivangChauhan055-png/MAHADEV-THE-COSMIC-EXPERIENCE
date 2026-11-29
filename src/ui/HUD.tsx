@@ -10,6 +10,7 @@ export default function HUD() {
   const toggleAutoRotate = useCosmicStore((s) => s.toggleAutoRotate)
   const cameraPreset = useCosmicStore((s) => s.cameraPreset)
   const setCameraPreset = useCosmicStore((s) => s.setCameraPreset)
+  const triggerResetCamera = useCosmicStore((s) => s.triggerResetCamera)
 
   const handleAudioToggle = () => {
     const nextState = !audioEnabled
@@ -35,7 +36,7 @@ export default function HUD() {
           <span className="hud-om">ॐ</span>
           <div>
             <h2 className="hud-title">MAHADEV</h2>
-            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 2</span>
+            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 3</span>
           </div>
         </div>
 
@@ -54,7 +55,7 @@ export default function HUD() {
       {/* ── Bottom Controls ── */}
       <footer className="hud-bottom">
         <div className="hud-hint">
-          <span>✦ Drag to explore 360° • Scroll to zoom • Select camera views</span>
+          <span>✦ Drag to explore 360° • Scroll to zoom • Select sacred elements</span>
         </div>
 
         <div className="hud-controls">
@@ -69,6 +70,14 @@ export default function HUD() {
               </button>
             ))}
           </div>
+
+          <button
+            className="hud-pill"
+            onClick={triggerResetCamera}
+            title="Reset camera to default hero composition"
+          >
+            ↺ Reset View
+          </button>
 
           <button
             className={`hud-pill ${autoRotate ? 'active' : ''}`}

@@ -22,12 +22,14 @@ interface CosmicState {
   isMeditationMode: boolean
   isInfoPanelOpen: boolean
   cameraResetNonce: number
+  focusElementNonce: number
 
   selectElement: (id: DivineElementId | null) => void
   closeInfoPanel: () => void
   toggleMeditationMode: () => void
   setMeditationMode: (active: boolean) => void
   triggerResetCamera: () => void
+  triggerFocusElement: (id: DivineElementId) => void
 }
 
 export const useCosmicStore = create<CosmicState>((set) => ({
@@ -49,12 +51,14 @@ export const useCosmicStore = create<CosmicState>((set) => ({
   isMeditationMode: false,
   isInfoPanelOpen: false,
   cameraResetNonce: 0,
+  focusElementNonce: 0,
 
   selectElement: (id) =>
     set((s) => ({
       activeElement: id,
       isInfoPanelOpen: id !== null,
       isMeditationMode: false, // Exit meditation if interacting with a sacred attribute
+      focusElementNonce: id !== null ? s.focusElementNonce + 1 : s.focusElementNonce,
       // Synchronize cameraPreset when selecting Trishul or Shivalinga
       cameraPreset: id === 'trishul' ? 'trishul' : id === 'linga' ? 'linga' : s.cameraPreset,
     })),
@@ -91,5 +95,13 @@ export const useCosmicStore = create<CosmicState>((set) => ({
       isMeditationMode: false,
       isInfoPanelOpen: false,
       activeElement: null,
+    })),
+
+  triggerFocusElement: (id) =>
+    set((s) => ({
+      activeElement: id,
+      isInfoPanelOpen: true,
+      focusElementNonce: s.focusElementNonce + 1,
+      cameraPreset: id === 'trishul' ? 'trishul' : id === 'linga' ? 'linga' : s.cameraPreset,
     })),
 }))
