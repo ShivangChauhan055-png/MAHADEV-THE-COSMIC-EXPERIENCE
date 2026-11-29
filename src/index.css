@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&display=swap');
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Root ───────────────────────────────────────────────────────────────── */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --gold-dim: rgba(201, 168, 76, 0.5);
+  --cosmic-blue: #4fc3f7;
+  --divine-purple: #9c27b0;
+  --deep-space: #000000;
+
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deep-space);
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+  color: white;
+}
+
+canvas {
+  touch-action: none;
+  display: block;
+}
+
+/* ─── Loading Screen ─────────────────────────────────────────────────────── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #0d0025 0%, #000000 70%);
+  opacity: 1;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Background decorative stars */
+.ls-bg-star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: starTwinkle var(--dur, 2s) ease-in-out infinite var(--delay, 0s);
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: var(--base-opacity, 0.4); transform: scale(1); }
+  50%       { opacity: 1; transform: scale(1.4); }
+}
+
+/* Cosmic ring behind Om */
+.ls-cosmic-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  animation: ringPulse 4s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.3; }
+  50%       { transform: scale(1.06); opacity: 0.6; }
+}
+
+/* Content wrapper */
+.ls-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Om Symbol */
+.ls-om {
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 1;
+  font-family: serif;
+  color: var(--gold);
+  animation: omGlow 2.5s ease-in-out infinite;
+  position: relative;
+  filter: drop-shadow(0 0 30px rgba(201, 168, 76, 0.8));
+}
+
+@keyframes omGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 20px var(--gold),
+      0 0 60px rgba(201, 168, 76, 0.5),
+      0 0 120px rgba(156, 39, 176, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow:
+      0 0 35px var(--gold),
+      0 0 100px rgba(201, 168, 76, 0.7),
+      0 0 200px rgba(156, 39, 176, 0.5);
+    transform: scale(1.06);
+  }
+}
+
+/* Om divider line */
+.ls-divider {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  opacity: 0.6;
+  animation: dividerGrow 1s ease 0.3s both;
+}
+
+@keyframes dividerGrow {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: 0.6; }
+}
+
+/* Title — MAHADEV */
+.ls-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em; /* optical correction for letter-spacing */
+  line-height: 1;
+  background: linear-gradient(135deg, #a07820 0%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, #a07820 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ls-title .letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: letterReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes letterReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtitle */
+.ls-subtitle {
+  font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+  letter-spacing: 0.6em;
+  margin-right: -0.6em;
+  color: rgba(201, 168, 76, 0.5);
+  font-weight: 400;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.2s forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress area */
+.ls-progress-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.5s forwards;
+}
+
+.ls-progress-track {
+  width: clamp(200px, 30vw, 320px);
+  height: 1px;
+  background: rgba(201, 168, 76, 0.15);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ls-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 168, 76, 0.4) 20%,
+    var(--gold) 50%,
+    var(--gold-light) 70%,
+    var(--gold) 100%
+  );
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.8), 0 0 24px rgba(201, 168, 76, 0.4);
+  transition: width 0.15s ease-out;
+}
+
+/* Shimmer on progress */
+.ls-progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+  animation: progressShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.ls-progress-pct {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: rgba(201, 168, 76, 0.4);
+  font-family: 'Cinzel', serif;
+}
+
+/* Sanskrit mantra line */
+.ls-mantra {
+  font-size: clamp(0.55rem, 1.2vw, 0.7rem);
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.2);
+  font-style: italic;
+  opacity: 0;
+  animation: fadeUp 1s ease 2s forwards;
+}
