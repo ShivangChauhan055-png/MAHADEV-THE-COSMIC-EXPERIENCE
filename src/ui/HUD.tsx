@@ -1,0 +1,82 @@
+import React from 'react'
+import { useCosmicStore, CameraPreset } from '../store/useCosmicStore'
+import { cosmicAudio } from '../utils/cosmicAudio'
+
+export default function HUD() {
+  const isLoaded = useCosmicStore((s) => s.isLoaded)
+  const audioEnabled = useCosmicStore((s) => s.audioEnabled)
+  const toggleAudio = useCosmicStore((s) => s.toggleAudio)
+  const autoRotate = useCosmicStore((s) => s.autoRotate)
+  const toggleAutoRotate = useCosmicStore((s) => s.toggleAutoRotate)
+  const cameraPreset = useCosmicStore((s) => s.cameraPreset)
+  const setCameraPreset = useCosmicStore((s) => s.setCameraPreset)
+
+  const handleAudioToggle = () => {
+    const nextState = !audioEnabled
+    toggleAudio()
+    cosmicAudio.toggle(nextState)
+  }
+
+  const presets: { id: CameraPreset; label: string }[] = [
+    { id: 'cosmic', label: 'Cosmic View' },
+    { id: 'trishul', label: 'Trishul Focus' },
+    { id: 'linga', label: 'Shivalinga' },
+  ]
+
+  if (!isLoaded) return null
+
+  return (
+    <div className="hud-container">
+      {/* ── Top Bar ── */}
+      <header className="hud-top">
+        <div className="hud-brand">
+          <span className="hud-om">ॐ</span>
+          <div>
+            <h2 className="hud-title">MAHADEV</h2>
+            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 1</span>
+          </div>
+        </div>
+
+        <div className="hud-top-actions">
+          <button
+            className={`hud-btn ${audioEnabled ? 'active' : ''}`}
+            onClick={handleAudioToggle}
+            title={audioEnabled ? 'Mute Divine Drone' : 'Enable 136.1Hz Om Drone'}
+          >
+            <span className="hud-btn-icon">{audioEnabled ? '🔊' : '🔇'}</span>
+            <span>{audioEnabled ? 'Drone Active' : 'Sound'}</span>
+          </button>
+        </div>
+      </header>
+
+      {/* ── Bottom Controls ── */}
+      <footer className="hud-bottom">
+        <div className="hud-hint">
+          <span>✦ Drag to explore 360° • Scroll to zoom</span>
+        </div>
+
+        <div className="hud-controls">
+          <div className="hud-presets">
+            {presets.map((p) => (
+              <button
+                key={p.id}
+                className={`hud-pill ${cameraPreset === p.id ? 'active' : ''}`}
+                onClick={() => setCameraPreset(p.id)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            className={`hud-pill ${autoRotate ? 'active' : ''}`}
+            onClick={toggleAutoRotate}
+            title="Toggle Celestial Auto-Rotation"
+          >
+            {autoRotate ? 'Orbit: Active' : 'Orbit: Paused'}
+          </button>
+        </div>
+      </footer>
+    </div>
+  )
+}

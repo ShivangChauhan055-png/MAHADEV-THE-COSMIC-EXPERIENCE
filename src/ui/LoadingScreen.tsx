@@ -59,9 +59,14 @@ export default function LoadingScreen() {
       if (t < 1) {
         rafRef.current = requestAnimationFrame(tick)
       } else {
-        // Hold a beat, then fade
-        setTimeout(() => setFadeOut(true), 350)
-        setTimeout(() => { setLoaded(true); setMounted(false) }, 1600)
+        // Hold a beat, then initiate cinematic reveal & fade out
+        setTimeout(() => {
+          setFadeOut(true)
+          setLoaded(true)
+        }, 300)
+        setTimeout(() => {
+          setMounted(false)
+        }, 1500)
       }
     }
 
