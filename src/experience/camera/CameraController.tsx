@@ -42,14 +42,21 @@ export default function CameraController() {
   const activeElement = useCosmicStore((s) => s.activeElement)
   const focusElementNonce = useCosmicStore((s) => s.focusElementNonce)
   const cameraResetNonce = useCosmicStore((s) => s.cameraResetNonce)
+  const isMeditationMode = useCosmicStore((s) => s.isMeditationMode)
 
   const hasRevealed = useRef(false)
   const isTransitioning = useRef(false)
   const activeTimeline = useRef<gsap.core.Timeline | null>(null)
 
+  // Track state for clean transition triggers
   const prevPresetRef = useRef(cameraPreset)
   const prevFocusNonceRef = useRef(focusElementNonce)
   const prevResetNonceRef = useRef(cameraResetNonce)
+  const prevMeditationRef = useRef(isMeditationMode)
+
+  // Saved user camera state before entering Meditation Mode
+  const savedCameraState = useRef<{ pos: THREE.Vector3; target: THREE.Vector3 } | null>(null)
+  const isMeditationActive = useRef(false)
 
   // Initial pre-load camera position high in deep space
   useEffect(() => {
@@ -102,7 +109,10 @@ export default function CameraController() {
           isTransitioning.current = false
           activeTimeline.current = null
           if (controlsRef.current) {
-            controlsRef.current.enabled = true
+            // Only re-enable OrbitControls if not in meditation mode
+            if (!isMeditationMode) {
+              controlsRef.current.enabled = true
+            }
             controlsRef.current.target.copy(destLook)
             controlsRef.current.update()
           }
@@ -136,7 +146,7 @@ export default function CameraController() {
 
       activeTimeline.current = tl
     },
-    [camera]
+    [camera, isMeditationMode]
   )
 
   // 1. Cinematic reveal animation when isLoaded becomes true
@@ -197,20 +207,61 @@ export default function CameraController() {
     }
   }, [isLoaded, camera])
 
-  // 2. Camera Reset trigger (e.g. from HUD "↺ Reset View")
+  // 2. Meditation Mode Entrance & Exit transitions
   useEffect(() => {
     if (!hasRevealed.current) return
+
+    if (isMeditationMode !== prevMeditationRef.current) {
+      prevMeditationRef.current = isMeditationMode
+
+      if (isMeditationMode) {
+        // ── ENTERING MEDITATION MODE ──
+        // 1. Save user's current camera position and target
+        savedCameraState.current = {
+          pos: camera.position.clone(),
+          target: controlsRef.current ? controlsRef.current.target.clone() : new THREE.Vector3(0, 1.2, 0),
+        }
+
+        // 2. Smoothly transition to serene meditation hero viewpoint
+        const meditationStartPos = new THREE.Vector3(0, 2.0, 10.5)
+        const meditationLookTarget = new THREE.Vector3(0, 1.4, 0)
+
+        animateCameraTo(meditationStartPos, meditationLookTarget, 2.2, 'power2.inOut', () => {
+          isMeditationActive.current = true
+        })
+      } else {
+        // ── EXITING MEDITATION MODE ──
+        isMeditationActive.current = false
+
+        // Smoothly restore previous camera state
+        const restorePos = savedCameraState.current?.pos ?? new THREE.Vector3(...PRESET_CONFIGS.fullBody.pos)
+        const restoreTarget = savedCameraState.current?.target ?? new THREE.Vector3(...PRESET_CONFIGS.fullBody.target)
+
+        animateCameraTo(restorePos, restoreTarget, 1.8, 'power2.inOut', () => {
+          savedCameraState.current = null
+          if (controlsRef.current) {
+            controlsRef.current.enabled = true
+            controlsRef.current.update()
+          }
+        })
+      }
+    }
+  }, [isMeditationMode, camera, animateCameraTo])
+
+  // 3. Camera Reset trigger (e.g. from HUD "↺ Reset View")
+  useEffect(() => {
+    if (!hasRevealed.current || isMeditationMode) return
     if (cameraResetNonce !== prevResetNonceRef.current) {
       prevResetNonceRef.current = cameraResetNonce
       prevPresetRef.current = 'fullBody'
       const cfg = PRESET_CONFIGS.fullBody
       animateCameraTo(cfg.pos, cfg.target, 1.8)
     }
-  }, [cameraResetNonce, animateCameraTo])
+  }, [cameraResetNonce, isMeditationMode, animateCameraTo])
 
-  // 3. Sacred Element Focus trigger (from 3D hitbox click or DivineInfoPanel "Focus View")
+  // 4. Sacred Element Focus trigger (from 3D hitbox click or DivineInfoPanel "Focus View")
   useEffect(() => {
-    if (!hasRevealed.current) return
+    if (!hasRevealed.current || isMeditationMode) return
     if (focusElementNonce !== prevFocusNonceRef.current) {
       prevFocusNonceRef.current = focusElementNonce
       prevPresetRef.current = cameraPreset
@@ -227,11 +278,11 @@ export default function CameraController() {
         }
       }
     }
-  }, [focusElementNonce, activeElement, cameraPreset, animateCameraTo, getShivalingaTargetAndFocus])
+  }, [focusElementNonce, activeElement, cameraPreset, isMeditationMode, animateCameraTo, getShivalingaTargetAndFocus])
 
-  // 4. Preset viewpoint transitions from bottom HUD pills
+  // 5. Preset viewpoint transitions from bottom HUD pills
   useEffect(() => {
-    if (!hasRevealed.current) return
+    if (!hasRevealed.current || isMeditationMode) return
     if (cameraPreset !== prevPresetRef.current) {
       prevPresetRef.current = cameraPreset
 
@@ -245,29 +296,46 @@ export default function CameraController() {
         }
       }
     }
-  }, [cameraPreset, animateCameraTo, getShivalingaTargetAndFocus])
+  }, [cameraPreset, isMeditationMode, animateCameraTo, getShivalingaTargetAndFocus])
 
-  // Subtle ambient drift before scene reveal
+  // Ambient drifting (pre-load floating + slow celestial breathing drift during Meditation Mode)
   useFrame(({ clock }) => {
     if (!isLoaded && !hasRevealed.current) {
       const t = clock.elapsedTime
       camera.position.x = Math.sin(t * 0.1) * 3
       camera.position.y = 18 + Math.cos(t * 0.08) * 1.5
       camera.lookAt(0, 2, 0)
+      return
+    }
+
+    // Slow celestial breathing drift during Meditation Mode
+    if (isMeditationMode && isMeditationActive.current && !isTransitioning.current) {
+      const t = clock.elapsedTime
+      // Ultra-gentle Lissajous drift around hero composition
+      const driftX = Math.sin(t * 0.08) * 1.2
+      const driftY = 2.0 + Math.sin(t * 0.05) * 0.35
+      const driftZ = 10.5 + Math.cos(t * 0.06) * 0.6
+      camera.position.set(driftX, driftY, driftZ)
+
+      const targetY = 1.4 + Math.sin(t * 0.05) * 0.08
+      if (controlsRef.current) {
+        controlsRef.current.target.set(0, targetY, 0)
+      }
+      camera.lookAt(0, targetY, 0)
     }
   })
 
   return (
     <OrbitControls
       ref={controlsRef}
-      enabled={isLoaded}
+      enabled={isLoaded && !isMeditationMode && !isTransitioning.current}
       enableDamping
       dampingFactor={0.06}
       minDistance={1.2}
       maxDistance={70}
       maxPolarAngle={Math.PI * 0.84}
       minPolarAngle={Math.PI * 0.12}
-      autoRotate={isLoaded && autoRotate && !isTransitioning.current}
+      autoRotate={isLoaded && autoRotate && !isMeditationMode && !isTransitioning.current}
       autoRotateSpeed={0.35}
       makeDefault
     />

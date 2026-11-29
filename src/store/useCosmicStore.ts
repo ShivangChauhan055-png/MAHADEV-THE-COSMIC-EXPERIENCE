@@ -76,17 +76,15 @@ export const useCosmicStore = create<CosmicState>((set) => ({
         isMeditationMode: nextMeditation,
         isInfoPanelOpen: false,
         activeElement: null,
-        autoRotate: nextMeditation ? true : s.autoRotate,
       }
     }),
 
   setMeditationMode: (active) =>
-    set((s) => ({
+    set({
       isMeditationMode: active,
       isInfoPanelOpen: false,
       activeElement: null,
-      autoRotate: active ? true : s.autoRotate,
-    })),
+    }),
 
   triggerResetCamera: () =>
     set((s) => ({

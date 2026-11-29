@@ -11,6 +11,8 @@ export default function HUD() {
   const cameraPreset = useCosmicStore((s) => s.cameraPreset)
   const setCameraPreset = useCosmicStore((s) => s.setCameraPreset)
   const triggerResetCamera = useCosmicStore((s) => s.triggerResetCamera)
+  const isMeditationMode = useCosmicStore((s) => s.isMeditationMode)
+  const toggleMeditationMode = useCosmicStore((s) => s.toggleMeditationMode)
 
   const handleAudioToggle = () => {
     const nextState = !audioEnabled
@@ -26,7 +28,7 @@ export default function HUD() {
     { id: 'linga', label: 'Shivalinga' },
   ]
 
-  if (!isLoaded) return null
+  if (!isLoaded || isMeditationMode) return null
 
   return (
     <div className="hud-container">
@@ -42,12 +44,23 @@ export default function HUD() {
 
         <div className="hud-top-actions">
           <button
+            className="hud-btn hud-meditation-btn"
+            onClick={toggleMeditationMode}
+            title="Enter Meditation Mode"
+            aria-label="Enter Meditation Mode"
+          >
+            <span className="hud-btn-icon">🧘</span>
+            <span className="hud-btn-text">Meditation</span>
+          </button>
+
+          <button
             className={`hud-btn ${audioEnabled ? 'active' : ''}`}
             onClick={handleAudioToggle}
             title={audioEnabled ? 'Mute Divine Drone' : 'Enable 136.1Hz Om Drone'}
+            aria-label={audioEnabled ? 'Mute Divine Drone' : 'Enable Sound'}
           >
             <span className="hud-btn-icon">{audioEnabled ? '🔊' : '🔇'}</span>
-            <span>{audioEnabled ? 'Drone Active' : 'Sound'}</span>
+            <span className="hud-btn-text">{audioEnabled ? 'Drone Active' : 'Sound'}</span>
           </button>
         </div>
       </header>

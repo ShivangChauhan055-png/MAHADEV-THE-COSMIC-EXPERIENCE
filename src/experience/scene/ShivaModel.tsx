@@ -11,6 +11,7 @@ function setCursor(pointer: boolean) {
 
 // ─── Celestial Aura Halo behind Mahadev ───────────────────────────────────────
 function DivineAuraHalo() {
+  const isMeditationMode = useCosmicStore((s) => s.isMeditationMode)
   const haloRef = useRef<THREE.Group>(null)
   const ring1Ref = useRef<THREE.Mesh>(null)
   const ring2Ref = useRef<THREE.Mesh>(null)
@@ -18,11 +19,14 @@ function DivineAuraHalo() {
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
     if (haloRef.current) {
-      const pulse = 1 + Math.sin(t * 1.5) * 0.04
+      // In meditation mode, breathe with slow 10s yogic pranayama rhythm
+      const pulseSpeed = isMeditationMode ? 0.63 : 1.5
+      const pulseAmp = isMeditationMode ? 0.07 : 0.04
+      const pulse = 1 + Math.sin(t * pulseSpeed) * pulseAmp
       haloRef.current.scale.setScalar(pulse)
     }
-    if (ring1Ref.current) ring1Ref.current.rotation.z = t * 0.15
-    if (ring2Ref.current) ring2Ref.current.rotation.z = -t * 0.22
+    if (ring1Ref.current) ring1Ref.current.rotation.z = t * (isMeditationMode ? 0.06 : 0.15)
+    if (ring2Ref.current) ring2Ref.current.rotation.z = -t * (isMeditationMode ? 0.09 : 0.22)
   })
 
   return (

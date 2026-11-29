@@ -2,6 +2,7 @@ import Experience from './experience/Experience'
 import LoadingScreen from './ui/LoadingScreen'
 import HUD from './ui/HUD'
 import DivineInfoPanel from './ui/DivineInfoPanel'
+import MeditationOverlay from './ui/MeditationOverlay'
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
       <Experience />
       <HUD />
       <DivineInfoPanel />
+      <MeditationOverlay />
       <LoadingScreen />
     </>
   )
