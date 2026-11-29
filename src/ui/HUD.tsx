@@ -52,18 +52,21 @@ export default function HUD() {
             <span className="hud-btn-icon">🧘</span>
             <span className="hud-btn-text">Meditation</span>
           </button>
-
-          <button
-            className={`hud-btn ${audioEnabled ? 'active' : ''}`}
-            onClick={handleAudioToggle}
-            title={audioEnabled ? 'Mute Divine Drone' : 'Enable 136.1Hz Om Drone'}
-            aria-label={audioEnabled ? 'Mute Divine Drone' : 'Enable Sound'}
-          >
-            <span className="hud-btn-icon">{audioEnabled ? '🔊' : '🔇'}</span>
-            <span className="hud-btn-text">{audioEnabled ? 'Drone Active' : 'Sound'}</span>
-          </button>
         </div>
       </header>
+
+      {/* ── Bottom-Left NAAD Action ── */}
+      <div className="hud-bottom-left">
+        <button
+          className={`hud-btn hud-naad-btn ${audioEnabled ? 'active' : ''}`}
+          onClick={handleAudioToggle}
+          title={audioEnabled ? 'Mute Divine Naad (136.1Hz Om Drone)' : 'Play Divine Naad (136.1Hz Om Drone)'}
+          aria-label={audioEnabled ? 'Mute Divine Naad' : 'Play Divine Naad'}
+        >
+          <span className="hud-btn-icon hud-naad-om">ॐ</span>
+          <span className="hud-btn-text">NAAD</span>
+        </button>
+      </div>
 
       {/* ── Bottom Controls ── */}
       <footer className="hud-bottom">
