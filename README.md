@@ -13,16 +13,17 @@ Explore the cosmic universe, discover sacred elements, and experience Meditation
 ## Preview
 
 <p align="center">
-  <img src="public/main-experience.png" alt="Mahadev Cosmic Experience" width="100%">
+  <img src="main-experience.png" alt="Mahadev Cosmic Experience" width="100%">
 </p>
 
 <p align="center">
-  <img src="public/naad-panel.png" alt="Om Naad Audio Panel" width="75%">
+  <img src="naad-panel.png" alt="Om Naad Audio Panel" width="75%">
 </p>
 
 <p align="center">
-  <img src="public/meditation-mode.png" alt="Mahadev Meditation Mode" width="100%">
+  <img src="meditation-mode.png" alt="Mahadev Meditation Mode" width="100%">
 </p>
+
 
 ## Features
 
