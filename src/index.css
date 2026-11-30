@@ -1127,4 +1127,360 @@ canvas {
 }
 
 
+/* ═══════════════════════════════════════════════════════════════
+   ॐ NAAD MIXER PANEL — Phase 4
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Chevron toggle button beside the NAAD HUD button ───────── */
+.naad-mixer-toggle {
+  background: rgba(10, 4, 25, 0.65);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+.naad-mixer-toggle.active,
+.naad-mixer-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.3);
+}
+
+/* ── Panel container ─────────────────────────────────────────── */
+/* Anchored above bottom-left HUD NAAD button with clean 35-45px visible gap */
+.naad-panel {
+  position: fixed;
+  left: 30px;
+  bottom: 124px;            /* moved upward ~42px from trigger button */
+  width: 320px;             /* wider to avoid any text clipping */
+  max-height: calc(100vh - 160px); /* never overflow viewport */
+  z-index: 200;
+  background: rgba(7, 3, 18, 0.92);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 168, 76, 0.30);
+  border-radius: 18px;
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.70),
+    0 0 28px rgba(201, 168, 76, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: naadPanelSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes naadPanelSlideIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+/* Two stacked rows: title row + optional inactive-badge row     */
+.naad-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.2rem 0.75rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+/* First row: ॐ icon + title/subtitle */
+.naad-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.naad-om {
+  font-size: 1.55rem;
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(201, 168, 76, 0.7);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.naad-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.naad-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+}
+
+.naad-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  color: rgba(201, 168, 76, 0.60);
+  line-height: 1;
+}
+
+/* Second row: inactive status badge — full-width, never clipped */
+.naad-inactive-row {
+  display: flex;
+  align-items: center;
+}
+
+.naad-inactive-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  color: rgba(255, 220, 100, 0.6);
+  background: rgba(201, 168, 76, 0.07);
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;         /* keeps it on one line */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ── Preset pills ────────────────────────────────────────────── */
+.naad-presets {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.75rem 1.2rem 0.5rem;
+}
+
+.naad-preset-pill {
+  flex: 1;
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.naad-preset-pill:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(201, 168, 76, 0.06);
+}
+.naad-preset-pill.active {
+  background: rgba(201, 168, 76, 0.16);
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 10px rgba(201, 168, 76, 0.25);
+}
+.naad-preset-icon { font-size: 0.72rem; }
+
+/* ── Master volume row ───────────────────────────────────────── */
+.naad-master-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.1rem 1.2rem 0.65rem;
+}
+.naad-master-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.45);
+  min-width: 40px;
+  flex-shrink: 0;
+}
+.naad-vol-pct {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  color: rgba(201, 168, 76, 0.80);
+  min-width: 32px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Divider ─────────────────────────────────────────────────── */
+.naad-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 168, 76, 0.15) 20%,
+    rgba(201, 168, 76, 0.15) 80%,
+    transparent
+  );
+  margin: 0 1.2rem;
+  flex-shrink: 0;
+}
+
+/* ── Shared slider ───────────────────────────────────────────── */
+.naad-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+  min-width: 0;              /* allow slider to shrink in flex row */
+}
+.naad-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 7px rgba(201, 168, 76, 0.60);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.naad-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.75);
+}
+.naad-slider:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ── Layer list ─────────────────────────────────────────────── */
+.naad-layers {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0 0.2rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.18) transparent;
+}
+.naad-layers::-webkit-scrollbar { width: 3px; }
+.naad-layers::-webkit-scrollbar-track { background: transparent; }
+.naad-layers::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.18);
+  border-radius: 2px;
+}
+
+/* Individual layer row */
+.naad-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1.2rem;
+  transition: background 0.14s ease;
+}
+.naad-layer-row:hover { background: rgba(255, 255, 255, 0.022); }
+.naad-layer-row.unavailable { opacity: 0.40; }
+.naad-layer-row.muted .naad-layer-name { color: rgba(255, 255, 255, 0.28); }
+
+.naad-layer-icon {
+  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.naad-layer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 76px;
+  flex-shrink: 0;
+}
+.naad-layer-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.80);
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+.naad-layer-unavail {
+  font-size: 0.47rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 110, 100, 0.55);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.naad-mute-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.15rem 0.1rem;
+  opacity: 0.6;
+  transition: opacity 0.16s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.naad-mute-btn:hover  { opacity: 1; }
+.naad-mute-btn:disabled { opacity: 0.20; cursor: not-allowed; }
+.naad-mute-btn.muted  { opacity: 0.35; }
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.naad-footer {
+  padding: 0.55rem 1.2rem 0.8rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.07);
+}
+.naad-footer-note {
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.25);
+  line-height: 1.6;
+  margin: 0;
+}
+.naad-footer-note em  { font-style: italic; color: rgba(255, 110, 100, 0.5); }
+.naad-footer-note code {
+  color: rgba(201, 168, 76, 0.45);
+  font-size: 0.48rem;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Mobile ─────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .naad-panel {
+    left: 16px;
+    bottom: calc(5.2rem + 42px);
+    max-height: calc(100vh - 160px);
+  }
+}
+
+@media (max-width: 640px) {
+  .naad-panel {
+    left: 16px;
+    right: 16px;
+    bottom: calc(5.2rem + 42px);
+    width: auto;             /* fills available width between margins */
+    max-width: 340px;
+    max-height: calc(100vh - 160px);
+  }
+  .naad-mixer-toggle {
+    width: 20px;
+    height: 20px;
+    font-size: 0.65rem;
+  }
+}
+
+
 

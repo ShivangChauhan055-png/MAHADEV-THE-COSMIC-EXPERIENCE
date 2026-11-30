@@ -1,31 +1,50 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { useCosmicStore, CameraPreset } from '../store/useCosmicStore'
-import { cosmicAudio } from '../utils/cosmicAudio'
+import { divineSoundEngine } from '../audio/DivineSoundEngine'
 
 export default function HUD() {
-  const isLoaded = useCosmicStore((s) => s.isLoaded)
-  const audioEnabled = useCosmicStore((s) => s.audioEnabled)
-  const toggleAudio = useCosmicStore((s) => s.toggleAudio)
-  const autoRotate = useCosmicStore((s) => s.autoRotate)
-  const toggleAutoRotate = useCosmicStore((s) => s.toggleAutoRotate)
-  const cameraPreset = useCosmicStore((s) => s.cameraPreset)
-  const setCameraPreset = useCosmicStore((s) => s.setCameraPreset)
+  const isLoaded           = useCosmicStore((s) => s.isLoaded)
+  const audioEnabled       = useCosmicStore((s) => s.audioEnabled)
+  const toggleAudio        = useCosmicStore((s) => s.toggleAudio)
+  const autoRotate         = useCosmicStore((s) => s.autoRotate)
+  const toggleAutoRotate   = useCosmicStore((s) => s.toggleAutoRotate)
+  const cameraPreset       = useCosmicStore((s) => s.cameraPreset)
+  const setCameraPreset    = useCosmicStore((s) => s.setCameraPreset)
   const triggerResetCamera = useCosmicStore((s) => s.triggerResetCamera)
-  const isMeditationMode = useCosmicStore((s) => s.isMeditationMode)
+  const isMeditationMode   = useCosmicStore((s) => s.isMeditationMode)
   const toggleMeditationMode = useCosmicStore((s) => s.toggleMeditationMode)
+  const isNaadPanelOpen    = useCosmicStore((s) => s.isNaadPanelOpen)
+  const toggleNaadPanel    = useCosmicStore((s) => s.toggleNaadPanel)
+  const audioPreset        = useCosmicStore((s) => s.audioPreset)
+  const masterVolume       = useCosmicStore((s) => s.masterVolume)
 
-  const handleAudioToggle = () => {
-    const nextState = !audioEnabled
+  const handleAudioToggle = useCallback(async () => {
+    const nextEnabled = !audioEnabled
     toggleAudio()
-    cosmicAudio.toggle(nextState)
-  }
+
+    // Also open the mixer panel when toggling audio on; keep it open if already open
+    if (!isNaadPanelOpen) toggleNaadPanel()
+
+    if (nextEnabled) {
+      // First gesture — initialize engine if needed, then start
+      if (!divineSoundEngine.isInitialized) {
+        await divineSoundEngine.initialize()
+        // Apply current store state to engine after init
+        divineSoundEngine.setMasterVolume(masterVolume)
+        divineSoundEngine.applyPreset(audioPreset)
+      }
+      divineSoundEngine.start()
+    } else {
+      divineSoundEngine.stop()
+    }
+  }, [audioEnabled, toggleAudio, isNaadPanelOpen, toggleNaadPanel, masterVolume, audioPreset])
 
   const presets: { id: CameraPreset; label: string }[] = [
     { id: 'fullBody', label: 'Full Body' },
-    { id: 'face', label: 'Face Close-up' },
-    { id: 'cosmic', label: 'Cosmic View' },
-    { id: 'trishul', label: 'Trishul' },
-    { id: 'linga', label: 'Shivalinga' },
+    { id: 'face',     label: 'Face Close-up' },
+    { id: 'cosmic',   label: 'Cosmic View' },
+    { id: 'trishul',  label: 'Trishul' },
+    { id: 'linga',    label: 'Shivalinga' },
   ]
 
   if (!isLoaded || isMeditationMode) return null
@@ -38,7 +57,7 @@ export default function HUD() {
           <span className="hud-om">ॐ</span>
           <div>
             <h2 className="hud-title">MAHADEV</h2>
-            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 3</span>
+            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 4</span>
           </div>
         </div>
 
@@ -55,16 +74,30 @@ export default function HUD() {
         </div>
       </header>
 
-      {/* ── Bottom-Left NAAD Action ── */}
+      {/* ── Bottom-Left ॐ NAAD Toggle + Panel Trigger ── */}
       <div className="hud-bottom-left">
         <button
-          className={`hud-btn hud-naad-btn ${audioEnabled ? 'active' : ''}`}
+          className={`hud-btn hud-naad-btn ${audioEnabled ? 'active' : ''} ${isNaadPanelOpen ? 'panel-open' : ''}`}
           onClick={handleAudioToggle}
-          title={audioEnabled ? 'Mute Divine Naad (136.1Hz Om Drone)' : 'Play Divine Naad (136.1Hz Om Drone)'}
+          onContextMenu={(e) => { e.preventDefault(); toggleNaadPanel() }}
+          title={audioEnabled
+            ? 'Playing Divine Naad — Right-click or long-press to open mixer'
+            : 'Play Divine Naad (136.1Hz Om Drone) — Right-click or long-press to open mixer'}
           aria-label={audioEnabled ? 'Mute Divine Naad' : 'Play Divine Naad'}
         >
           <span className="hud-btn-icon hud-naad-om">ॐ</span>
           <span className="hud-btn-text">NAAD</span>
+        </button>
+
+        {/* Open Mixer chevron button */}
+        <button
+          className={`naad-mixer-toggle ${isNaadPanelOpen ? 'active' : ''}`}
+          onClick={(e) => { e.stopPropagation(); toggleNaadPanel() }}
+          title={isNaadPanelOpen ? 'Close Audio Mixer' : 'Open Audio Mixer'}
+          aria-label={isNaadPanelOpen ? 'Close Audio Mixer' : 'Open Audio Mixer'}
+          aria-expanded={isNaadPanelOpen}
+        >
+          {isNaadPanelOpen ? '▾' : '▸'}
         </button>
       </div>
 

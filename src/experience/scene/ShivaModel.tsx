@@ -487,7 +487,7 @@ function OrbitingShivalinga() {
       groupRef.current.rotation.y = t * 0.15
     }
     if (lightRef.current) {
-      lightRef.current.intensity = isSelected ? 3.5 : hovered ? 2.6 : 1.8
+      lightRef.current.intensity = isSelected ? 2.2 : hovered ? 1.5 : 0.8
     }
 
     // Concentric vibrational energy ripples around Pitha base
@@ -515,27 +515,42 @@ function OrbitingShivalinga() {
   return (
     <group ref={groupRef} name="shivalinga-orbit-pivot">
       <group name="orbiting-shivalinga" position={[18, -2, 0]}>
-        {/* Pitha (base) */}
+        {/* Pitha (base pedestal) */}
         <mesh position={[0, -0.6, 0]}>
           <cylinderGeometry args={[0.6, 0.7, 0.4, 32]} />
           <meshStandardMaterial
-            color="#1a0a2e"
-            roughness={0.15}
-            metalness={0.9}
-            emissive={isSelected ? '#4a148c' : '#2a0a4e'}
-            emissiveIntensity={isSelected ? 1.5 : 0.8}
+            color="#1c1d20"
+            roughness={0.42}
+            metalness={0.06}
+            envMapIntensity={0.12}
+            emissive={isSelected ? '#2e2410' : hovered ? '#1e1708' : '#08080a'}
+            emissiveIntensity={isSelected ? 0.35 : hovered ? 0.2 : 0.05}
           />
         </mesh>
 
-        {/* Linga shaft */}
+        {/* Pitha upper rim lip */}
+        <mesh position={[0, -0.41, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.61, 0.03, 16, 48]} />
+          <meshStandardMaterial
+            color="#191a1d"
+            roughness={0.35}
+            metalness={0.08}
+            envMapIntensity={0.15}
+            emissive={isSelected ? '#2e2410' : hovered ? '#1e1708' : '#08080a'}
+            emissiveIntensity={isSelected ? 0.35 : hovered ? 0.2 : 0.05}
+          />
+        </mesh>
+
+        {/* Linga shaft (Krishna Shila / polished black stone) */}
         <mesh position={[0, 0.1, 0]}>
           <cylinderGeometry args={[0.28, 0.35, 1.0, 32]} />
           <meshStandardMaterial
-            color="#1a0a2e"
-            roughness={0.1}
-            metalness={0.95}
-            emissive={isSelected ? '#6a1b9a' : '#4a0a8e'}
-            emissiveIntensity={isSelected ? 2.2 : 1.5}
+            color="#161719"
+            roughness={0.24}
+            metalness={0.08}
+            envMapIntensity={0.15}
+            emissive={isSelected ? '#352912' : hovered ? '#221a08' : '#08080a'}
+            emissiveIntensity={isSelected ? 0.35 : hovered ? 0.2 : 0.05}
           />
         </mesh>
 
@@ -543,19 +558,46 @@ function OrbitingShivalinga() {
         <mesh position={[0, 0.65, 0]}>
           <sphereGeometry args={[0.28, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
           <meshStandardMaterial
-            color="#1a0a2e"
-            roughness={0.1}
-            metalness={0.95}
-            emissive={isSelected ? '#8e24aa' : '#6a0abe'}
-            emissiveIntensity={isSelected ? 2.8 : 2.0}
+            color="#161719"
+            roughness={0.22}
+            metalness={0.08}
+            envMapIntensity={0.15}
+            emissive={isSelected ? '#3d2f14' : hovered ? '#261c0a' : '#08080a'}
+            emissiveIntensity={isSelected ? 0.4 : hovered ? 0.22 : 0.05}
           />
         </mesh>
+
+        {/* Sacred Tripundra markings (Three holy ash lines on Linga front) */}
+        <group position={[0, 0.2, 0.31]}>
+          {[-0.04, 0, 0.04].map((yOffset, i) => (
+            <mesh key={i} position={[0, yOffset, 0]}>
+              <boxGeometry args={[0.18, 0.014, 0.01]} />
+              <meshStandardMaterial
+                color="#ede8dd"
+                roughness={0.6}
+                metalness={0.02}
+                emissive="#f5f0e6"
+                emissiveIntensity={isSelected ? 0.3 : 0.15}
+              />
+            </mesh>
+          ))}
+          {/* Central sacred Kumkum Bindu */}
+          <mesh position={[0, 0, 0.007]}>
+            <circleGeometry args={[0.016, 16]} />
+            <meshStandardMaterial
+              color="#b71c1c"
+              roughness={0.5}
+              emissive="#c62828"
+              emissiveIntensity={0.4}
+            />
+          </mesh>
+        </group>
 
         {/* Concentric vibrational energy ripples around Pitha */}
         <mesh ref={ripple1Ref} position={[0, -0.58, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.7, 0.76, 48]} />
           <meshBasicMaterial
-            color="#ba68c8"
+            color="#d4af37"
             transparent
             opacity={0}
             side={THREE.DoubleSide}
@@ -566,7 +608,7 @@ function OrbitingShivalinga() {
         <mesh ref={ripple2Ref} position={[0, -0.58, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.7, 0.76, 48]} />
           <meshBasicMaterial
-            color="#ce93d8"
+            color="#f0d886"
             transparent
             opacity={0}
             side={THREE.DoubleSide}
@@ -575,13 +617,13 @@ function OrbitingShivalinga() {
           />
         </mesh>
 
-        {/* Sacred violet aura point light */}
+        {/* Sacred warm golden Jyoti aura point light */}
         <pointLight
           ref={lightRef}
-          position={[0, 0.8, 0]}
-          color="#ba68c8"
-          intensity={1.8}
-          distance={7}
+          position={[0, 0.75, 0]}
+          color="#ffe4b5"
+          intensity={1.0}
+          distance={6}
           decay={2}
         />
 
