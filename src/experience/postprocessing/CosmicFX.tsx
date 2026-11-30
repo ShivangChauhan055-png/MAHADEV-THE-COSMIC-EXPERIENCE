@@ -4,19 +4,19 @@ import { BlendFunction } from 'postprocessing'
 export default function CosmicFX() {
   return (
     <EffectComposer multisampling={0}>
-      {/* Bloom — makes emissive materials glow beautifully */}
+      {/* Bloom — refined cinematic glow targeted strictly at emissive sacred elements */}
       <Bloom
-        intensity={2.2}
-        luminanceThreshold={0.08}
-        luminanceSmoothing={0.85}
+        intensity={1.35}
+        luminanceThreshold={0.35}
+        luminanceSmoothing={0.55}
         mipmapBlur
-        radius={0.75}
+        radius={0.7}
       />
 
-      {/* Vignette — cinematic letterbox darkening at edges */}
+      {/* Vignette — subtle cinematic optical letterbox focusing attention on Mahadev */}
       <Vignette
-        offset={0.45}
-        darkness={0.75}
+        offset={0.42}
+        darkness={0.62}
         eskil={false}
         blendFunction={BlendFunction.NORMAL}
       />

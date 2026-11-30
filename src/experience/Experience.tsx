@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Preload } from '@react-three/drei'
 import CosmicEnvironment from './scene/CosmicEnvironment'
@@ -9,6 +9,13 @@ import CosmicFX from './postprocessing/CosmicFX'
 import CameraController from './camera/CameraController'
 
 export default function Experience() {
+  // Mobile-adaptive DPR: cap at 1.5 on mobile/touch to eliminate GPU thermal throttling, [1, 2] on desktop
+  const dpr = useMemo<[number, number]>(() => {
+    if (typeof window === 'undefined') return [1, 2]
+    const isMobile = window.innerWidth < 768 || 'ontouchstart' in window || navigator.maxTouchPoints > 0
+    return isMobile ? [1, 1.5] : [1, 2]
+  }, [])
+
   return (
     <Canvas
       gl={{
@@ -16,6 +23,7 @@ export default function Experience() {
         powerPreference: 'high-performance',
         alpha: false,
         stencil: false,
+        depth: true,
       }}
       camera={{
         fov: 55,
@@ -23,11 +31,13 @@ export default function Experience() {
         far: 2000,
         position: [0, 8, 30],
       }}
-      dpr={[1, 2]}
+      dpr={dpr}
+      performance={{ min: 0.6 }}
       style={{
         position: 'fixed',
         inset: 0,
         background: '#000000',
+        touchAction: 'none',
       }}
     >
       <Suspense fallback={null}>

@@ -349,7 +349,7 @@ function DedicatedTrishul() {
       groupRef.current.position.y = -3.1 + Math.sin(t * 0.6) * 0.04
     }
     if (tipLightRef.current) {
-      tipLightRef.current.intensity = isSelected ? 4.5 : hovered ? 3.0 : 2.0
+      tipLightRef.current.intensity = isSelected ? 2.8 : hovered ? 2.0 : 1.4
     }
     if (energyPulseRef.current) {
       const pulseActive = isSelected || hovered
@@ -368,10 +368,10 @@ function DedicatedTrishul() {
 
   const shaftMat = {
     color: '#d4af37',
-    emissive: isSelected ? '#ffd54f' : '#d4af37',
-    emissiveIntensity: isSelected ? 3.8 : hovered ? 2.8 : 2.2,
-    roughness: 0.2,
-    metalness: 0.95,
+    emissive: isSelected ? '#ffd54f' : '#c9a84c',
+    emissiveIntensity: isSelected ? 1.8 : hovered ? 1.2 : 0.8,
+    roughness: 0.25,
+    metalness: 0.9,
   }
 
   return (
@@ -389,7 +389,7 @@ function DedicatedTrishul() {
       </mesh>
       <mesh position={[0, 9.6, 0]}>
         <coneGeometry args={[0.05, 0.7, 12]} />
-        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 8.5 : 6.5} />
+        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 3.5 : 2.2} />
       </mesh>
 
       {/* Left prong */}
@@ -399,7 +399,7 @@ function DedicatedTrishul() {
       </mesh>
       <mesh position={[-0.78, 8.75, 0]} rotation={[0, 0, -0.32]}>
         <coneGeometry args={[0.04, 0.5, 12]} />
-        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 7.0 : 5.0} />
+        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 3.0 : 1.8} />
       </mesh>
 
       {/* Right prong */}
@@ -409,13 +409,13 @@ function DedicatedTrishul() {
       </mesh>
       <mesh position={[0.78, 8.75, 0]} rotation={[0, 0, 0.32]}>
         <coneGeometry args={[0.04, 0.5, 12]} />
-        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 7.0 : 5.0} />
+        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 3.0 : 1.8} />
       </mesh>
 
       {/* Crescent at base */}
       <mesh position={[0, 7.15, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.38, 0.032, 12, 32, Math.PI]} />
-        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 5.0 : 3.5} />
+        <meshStandardMaterial {...shaftMat} emissiveIntensity={isSelected ? 2.2 : 1.4} />
       </mesh>
 
       {/* Subtle Golden Energy Pulse Ring */}
@@ -719,8 +719,8 @@ export default function ShivaModel() {
       {/* Face/Chest Key Light */}
       <pointLight
         position={[0, 2.5, 3.2]}
-        color="#fff4e0"
-        intensity={3.2}
+        color="#fff6e8"
+        intensity={2.8}
         distance={12}
         decay={2}
       />
@@ -729,14 +729,14 @@ export default function ShivaModel() {
       <directionalLight
         position={[0, 6, -5]}
         color="#81d4fa"
-        intensity={2.8}
+        intensity={2.4}
       />
 
       {/* Golden Aura Fill Light */}
       <pointLight
         position={[0, 1.8, -0.6]}
         color="#ffd54f"
-        intensity={3.0}
+        intensity={2.4}
         distance={8}
         decay={2}
       />

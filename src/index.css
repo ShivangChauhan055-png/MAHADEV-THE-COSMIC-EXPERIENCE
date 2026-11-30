@@ -256,7 +256,10 @@ canvas {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 26px 32px;
+  padding: max(24px, env(safe-area-inset-top, 24px))
+           max(28px, env(safe-area-inset-right, 28px))
+           max(24px, env(safe-area-inset-bottom, 24px))
+           max(28px, env(safe-area-inset-left, 28px));
   animation: hudFadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -501,14 +504,15 @@ canvas {
 
 @media (max-width: 860px) {
   .hud-bottom-left {
-    left: 16px;
-    bottom: calc(5.2rem);
+    left: max(16px, env(safe-area-inset-left, 16px));
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
   }
   .hud-naad-btn {
     min-width: 114px;
-    height: 34px;
+    height: 36px;
     padding: 0 0.85rem;
     gap: 0.45rem;
+    touch-action: manipulation;
   }
   .hud-naad-om {
     font-size: 1rem;
@@ -521,28 +525,107 @@ canvas {
 
 @media (max-width: 640px) {
   .hud-container {
-    padding: 16px 16px;
+    padding: max(14px, env(safe-area-inset-top, 14px))
+             max(14px, env(safe-area-inset-right, 14px))
+             max(14px, env(safe-area-inset-bottom, 14px))
+             max(14px, env(safe-area-inset-left, 14px));
   }
   .hud-top-actions .hud-btn {
-    width: 132px;
+    width: 130px;
     height: 34px;
-    padding: 0 0.85rem;
+    padding: 0 0.8rem;
     font-size: 0.65rem;
-    gap: 0.45rem;
+    gap: 0.4rem;
+    touch-action: manipulation;
   }
   .hud-btn-icon {
     font-size: 0.78rem;
     width: 0.95rem;
   }
   .hud-title {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
   }
   .hud-sub {
     display: none;
   }
+  .hud-controls {
+    border-radius: 16px;
+    padding: 0.35rem 0.5rem;
+    gap: 0.35rem;
+    max-width: calc(100vw - 28px);
+  }
+  .hud-presets {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+  }
   .hud-pill {
     padding: 0.35rem 0.65rem;
     font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    touch-action: manipulation;
+  }
+}
+
+@media (max-width: 480px) {
+  .hud-brand {
+    padding: 0.4rem 0.85rem;
+    gap: 0.55rem;
+  }
+  .hud-om {
+    font-size: 1.35rem;
+  }
+  .hud-title {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+  }
+  .hud-top-actions .hud-btn {
+    width: 116px;
+    height: 32px;
+    padding: 0 0.65rem;
+    font-size: 0.6rem;
+  }
+  .hud-controls {
+    border-radius: 14px;
+    padding: 0.3rem 0.35rem;
+    gap: 0.25rem;
+    max-width: calc(100vw - 20px);
+  }
+  .hud-presets {
+    gap: 0.25rem;
+  }
+  .hud-pill {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+  }
+  .hud-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .hud-brand {
+    padding: 0.35rem 0.65rem;
+    gap: 0.45rem;
+  }
+  .hud-om {
+    font-size: 1.2rem;
+  }
+  .hud-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+  .hud-top-actions .hud-btn {
+    width: 106px;
+    height: 30px;
+    padding: 0 0.5rem;
+    font-size: 0.56rem;
+  }
+  .hud-pill {
+    padding: 0.28rem 0.42rem;
+    font-size: 0.54rem;
   }
 }
 
@@ -818,11 +901,48 @@ canvas {
 @media (max-width: 768px) {
   .dip-container {
     top: auto;
-    left: 1rem;
-    right: 1rem;
-    bottom: 5.5rem;
+    left: max(14px, env(safe-area-inset-left, 14px));
+    right: max(14px, env(safe-area-inset-right, 14px));
+    bottom: calc(5.2rem + max(10px, env(safe-area-inset-bottom, 10px)));
     width: auto;
-    max-height: 55vh;
+    max-height: min(58vh, 460px);
+  }
+  .dip-card {
+    border-radius: 14px;
+  }
+  .dip-header {
+    padding: 1rem 1.15rem 0.75rem;
+  }
+  .dip-title {
+    font-size: 1.05rem;
+  }
+  .dip-body {
+    padding: 0.85rem 1.15rem;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .dip-close-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
+    touch-action: manipulation;
+  }
+}
+
+@media (max-width: 480px) {
+  .dip-container {
+    left: max(10px, env(safe-area-inset-left, 10px));
+    right: max(10px, env(safe-area-inset-right, 10px));
+    max-height: min(55vh, 420px);
+  }
+  .dip-header {
+    padding: 0.85rem 1rem 0.65rem;
+  }
+  .dip-body {
+    padding: 0.75rem 1rem;
+  }
+  .dip-footer {
+    padding: 0.75rem 1rem;
   }
 }
 
@@ -1457,28 +1577,77 @@ canvas {
   font-family: 'Courier New', monospace;
 }
 
-/* ── Mobile ─────────────────────────────────────────────────── */
+/* ── Mobile & Landscape ─────────────────────────────────────── */
 @media (max-width: 860px) {
   .naad-panel {
-    left: 16px;
-    bottom: calc(5.2rem + 42px);
+    left: max(16px, env(safe-area-inset-left, 16px));
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px) + 42px);
     max-height: calc(100vh - 160px);
   }
 }
 
 @media (max-width: 640px) {
   .naad-panel {
-    left: 16px;
-    right: 16px;
-    bottom: calc(5.2rem + 42px);
+    left: max(14px, env(safe-area-inset-left, 14px));
+    right: max(14px, env(safe-area-inset-right, 14px));
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px) + 42px);
     width: auto;             /* fills available width between margins */
     max-width: 340px;
     max-height: calc(100vh - 160px);
   }
   .naad-mixer-toggle {
-    width: 20px;
-    height: 20px;
-    font-size: 0.65rem;
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+    touch-action: manipulation;
+  }
+  .naad-preset-pill {
+    padding: 0.35rem 0.2rem;
+    font-size: 0.58rem;
+    touch-action: manipulation;
+  }
+  .naad-mute-btn {
+    padding: 0.25rem;
+    touch-action: manipulation;
+  }
+}
+
+/* Landscape orientation on mobile devices */
+@media (max-height: 520px) and (orientation: landscape) {
+  .naad-panel {
+    bottom: 50px;
+    max-height: 82vh;
+  }
+  .naad-layers {
+    max-height: 120px;
+  }
+  .dip-container {
+    max-height: 78vh;
+    bottom: 12px;
+  }
+  .meditation-center {
+    gap: 0.4rem;
+  }
+  .meditation-ring-outer {
+    width: 120px;
+    height: 120px;
+  }
+  .meditation-ring-inner {
+    width: 90px;
+    height: 90px;
+  }
+  .meditation-om {
+    font-size: 2.2rem;
+  }
+  .meditation-mantra {
+    font-size: 0.8rem;
+    margin-bottom: 0.1rem;
+  }
+  .meditation-subtext {
+    font-size: 0.58rem;
+  }
+  .meditation-overlay {
+    padding: 0.8rem 1.2rem;
   }
 }
 

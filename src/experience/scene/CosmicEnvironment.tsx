@@ -55,17 +55,17 @@ function NebulaSphere() {
           float n = fbm(p);
           float n2 = fbm(p * 1.6 + 2.3);
 
-          // Deep-space palette
-          vec3 dark    = vec3(0.02, 0.0,  0.06);  // near-black purple
-          vec3 purple  = vec3(0.08, 0.02, 0.22);  // mid purple
-          vec3 blue    = vec3(0.02, 0.06, 0.28);  // deep blue
-          vec3 magenta = vec3(0.18, 0.02, 0.14);  // hint of magenta
+          // Deep celestial Himalayan cosmic palette (indigo, deep blue, subtle warm stardust)
+          vec3 dark       = vec3(0.01, 0.01, 0.03);  // void black
+          vec3 deepIndigo = vec3(0.03, 0.04, 0.15);  // deep cosmic indigo
+          vec3 coldBlue   = vec3(0.02, 0.07, 0.24);  // high-altitude celestial blue
+          vec3 stardust   = vec3(0.08, 0.06, 0.03);  // subtle warm stardust glow
 
-          vec3 col = mix(dark, purple, n);
-          col = mix(col, blue,    n2 * 0.5);
-          col = mix(col, magenta, fbm(p * 0.5) * 0.25);
+          vec3 col = mix(dark, deepIndigo, n);
+          col = mix(col, coldBlue, n2 * 0.55);
+          col = mix(col, stardust, fbm(p * 0.5) * 0.28);
 
-          float alpha = smoothstep(0.1, 0.65, n) * 0.75;
+          float alpha = smoothstep(0.12, 0.65, n) * 0.68;
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -166,25 +166,25 @@ export default function CosmicEnvironment() {
       {/* Divine light cone */}
       <CosmicGodRay />
 
-      {/* ─── Lighting ───────────────────────────────────────────────── */}
+      {/* ─── Balanced Cinematic Lighting ───────────────────────────────── */}
 
-      {/* Very dim purple-blue ambient */}
-      <ambientLight intensity={0.04} color="#1a0a3e" />
+      {/* Deep celestial indigo ambient base */}
+      <ambientLight intensity={0.05} color="#0d1326" />
 
-      {/* Primary golden divine light — represents Shiva's presence */}
-      <pointLight position={[0, 8, 0]}    intensity={4}   color="#c9a84c" distance={100} decay={2} />
+      {/* Primary golden divine radiance — represents Mahadev's Jyoti */}
+      <pointLight position={[0, 8, 0]} intensity={3.2} color="#d4af37" distance={100} decay={2} />
 
-      {/* Cool cosmic blue rim — from behind/left */}
-      <pointLight position={[-30, 15, -30]} intensity={2.5} color="#4fc3f7" distance={120} decay={2} />
+      {/* Cool cosmic silver-blue rim light — from behind/left */}
+      <pointLight position={[-30, 18, -25]} intensity={2.2} color="#81d4fa" distance={120} decay={2} />
 
-      {/* Subtle warm fill from below */}
-      <pointLight position={[0, -20, 10]}  intensity={1.5} color="#ff6b35" distance={80}  decay={2} />
+      {/* Subtle warm snowy bounce light from the Kailash altar */}
+      <pointLight position={[0, -18, 12]} intensity={0.9} color="#ffab76" distance={80} decay={2} />
 
-      {/* Purple accent */}
-      <pointLight position={[25, 5, 15]}   intensity={1.2} color="#9c27b0" distance={80}  decay={2} />
+      {/* Serene celestial starlight fill */}
+      <pointLight position={[25, 6, 15]} intensity={0.5} color="#5c6bc0" distance={80} decay={2} />
 
-      {/* Deep-space fog */}
-      <fog attach="fog" args={['#02000a', 120, 700]} />
+      {/* Deep-space atmospheric perspective fog */}
+      <fog attach="fog" args={['#020108', 140, 800]} />
     </>
   )
 }

@@ -64,6 +64,12 @@ export default function CameraController() {
       camera.position.set(0, 18, 45)
       camera.lookAt(0, 2, 0)
     }
+    return () => {
+      if (activeTimeline.current) {
+        activeTimeline.current.kill()
+        activeTimeline.current = null
+      }
+    }
   }, [camera])
 
   // Helper to dynamically calculate current and projected world coordinates of Orbiting Shivalinga
@@ -331,6 +337,13 @@ export default function CameraController() {
       enabled={isLoaded && !isMeditationMode && !isTransitioning.current}
       enableDamping
       dampingFactor={0.06}
+      rotateSpeed={0.75}
+      zoomSpeed={0.9}
+      panSpeed={0.8}
+      touches={{
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN,
+      }}
       minDistance={1.2}
       maxDistance={70}
       maxPolarAngle={Math.PI * 0.84}

@@ -67,13 +67,16 @@ export default function CosmicDust() {
   const pointsRef = useRef<THREE.Points | null>(null)
 
   const { geometry, material } = useMemo(() => {
-    const positions = new Float32Array(PARTICLE_COUNT * 3)
-    const sizes     = new Float32Array(PARTICLE_COUNT)
-    const speeds    = new Float32Array(PARTICLE_COUNT)
-    const offsets   = new Float32Array(PARTICLE_COUNT)
-    const colors    = new Float32Array(PARTICLE_COUNT * 3)
+    const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || 'ontouchstart' in window)
+    const count = isMobile ? 14000 : 26000
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const positions = new Float32Array(count * 3)
+    const sizes     = new Float32Array(count)
+    const speeds    = new Float32Array(count)
+    const offsets   = new Float32Array(count)
+    const colors    = new Float32Array(count * 3)
+
+    for (let i = 0; i < count; i++) {
       // ── Distribute across 3 spatial layers ──
       const layer = Math.random()
       let x = 0, y = 0, z = 0
@@ -128,7 +131,7 @@ export default function CosmicDust() {
       fragmentShader,
       uniforms: {
         uTime:       { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+        uPixelRatio: { value: Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, isMobile ? 1.5 : 2) },
       },
       transparent:   true,
       depthWrite:    false,
@@ -137,6 +140,14 @@ export default function CosmicDust() {
 
     return { geometry: geo, material: mat }
   }, [])
+
+  // Clean disposal on unmount
+  useRef(() => {
+    return () => {
+      geometry.dispose()
+      material.dispose()
+    }
+  })
 
   useFrame(({ clock }) => {
     material.uniforms.uTime.value = clock.elapsedTime

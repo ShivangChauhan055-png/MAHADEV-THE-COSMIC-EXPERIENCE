@@ -234,11 +234,11 @@ function SacredPedestal() {
       <mesh position={[0, 0.62, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0, 2.75, 48]} />
         <meshStandardMaterial
-          color="#dbe9f6"
-          roughness={0.35}
-          metalness={0.1}
-          emissive="#7986cb"
-          emissiveIntensity={0.15}
+          color="#e2effa"
+          roughness={0.4}
+          metalness={0.05}
+          emissive="#b0bec5"
+          emissiveIntensity={0.05}
         />
       </mesh>
     </group>
@@ -352,11 +352,11 @@ export default function KailashEnvironment() {
       {/* Atmospheric Glacial Mist */}
       <MountainMist />
 
-      {/* Subtle Celestial Blue Moonlight */}
+      {/* Pristine Himalayan Celestial Moonlight */}
       <directionalLight
         position={[30, 45, -20]}
-        color="#b3e5fc"
-        intensity={1.1}
+        color="#d0ebff"
+        intensity={1.2}
       />
     </group>
   )

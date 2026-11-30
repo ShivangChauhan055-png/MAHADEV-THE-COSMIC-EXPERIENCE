@@ -57,7 +57,7 @@ export default function HUD() {
           <span className="hud-om">ॐ</span>
           <div>
             <h2 className="hud-title">MAHADEV</h2>
-            <span className="hud-sub">COSMIC EXPERIENCE • PHASE 4</span>
+            <span className="hud-sub">THE COSMIC EXPERIENCE</span>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export default function HUD() {
       </header>
 
       {/* ── Bottom-Left ॐ NAAD Toggle + Panel Trigger ── */}
-      <div className="hud-bottom-left">
+      <div className="hud-bottom-left" onPointerDown={(e) => e.stopPropagation()}>
         <button
           className={`hud-btn hud-naad-btn ${audioEnabled ? 'active' : ''} ${isNaadPanelOpen ? 'panel-open' : ''}`}
           onClick={handleAudioToggle}
@@ -102,7 +102,7 @@ export default function HUD() {
       </div>
 
       {/* ── Bottom Controls ── */}
-      <footer className="hud-bottom">
+      <footer className="hud-bottom" onPointerDown={(e) => e.stopPropagation()}>
         <div className="hud-hint">
           <span>✦ Drag to explore 360° • Scroll to zoom • Select sacred elements</span>
         </div>

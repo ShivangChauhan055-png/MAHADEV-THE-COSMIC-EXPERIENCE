@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useProgress } from '@react-three/drei'
 import { useCosmicStore } from '../store/useCosmicStore'
 
 // ─── Deterministic star data (memoised so positions never re-randomise) ───────
@@ -13,7 +14,6 @@ interface StarDot {
 }
 
 function makeStars(count: number): StarDot[] {
-  // Seeded fake random so server/client match (simple LCG)
   let s = 42
   const rand = () => { s = (s * 1664525 + 1013904223) & 0xffffffff; return (s >>> 0) / 0xffffffff }
 
@@ -32,38 +32,54 @@ function makeStars(count: number): StarDot[] {
 export default function LoadingScreen() {
   const setLoaded  = useCosmicStore((s) => s.setLoaded)
   const setProgRaw = useCosmicStore((s) => s.setLoadingProgress)
+  const { active, progress: assetProgress, errors } = useProgress()
 
   const [progress, setProgress] = useState(0)
   const [fadeOut,  setFadeOut]  = useState(false)
   const [mounted,  setMounted]  = useState(true)
 
-  const rafRef  = useRef<number>(0)
+  const currentProgRef = useRef(0)
+  const rafRef = useRef<number>(0)
   const startTs = useRef<number | null>(null)
+  const hasCompletedRef = useRef(false)
 
-  // Animate progress bar over ~2.8 s then fade out
+  // Smooth loading animation synced with actual asset loading progress
   useEffect(() => {
-    const DURATION = 2800 // ms
+    const MIN_DURATION = 2400 // minimum time for cinematic intro branding
 
     const tick = (now: number) => {
       if (!startTs.current) startTs.current = now
       const elapsed = now - startTs.current
-      const t       = Math.min(elapsed / DURATION, 1)
+      const timeFactor = Math.min(elapsed / MIN_DURATION, 1)
 
-      // Ease-out cubic
-      const eased = 1 - Math.pow(1 - t, 3)
-      const pct   = Math.round(eased * 100)
+      // Calculate target: blend of minimum cinematic ramp and real GLB loading
+      // If assets are still downloading, hold at max 95% until active becomes false
+      const realTarget = active ? Math.min(assetProgress, 95) : 100
+      const syntheticTarget = (1 - Math.pow(1 - timeFactor, 3)) * 100
+      const target = active ? Math.min(syntheticTarget, realTarget) : Math.max(syntheticTarget, realTarget)
 
-      setProgress(pct)
-      setProgRaw(pct)
+      // Smooth lerp towards target
+      currentProgRef.current += (target - currentProgRef.current) * 0.08
+      const rounded = Math.min(100, Math.round(currentProgRef.current))
 
-      if (t < 1) {
+      setProgress(rounded)
+      setProgRaw(rounded)
+
+      // Ready when both minimum animation duration has elapsed AND assets are loaded (or safety timeout reached)
+      const isReady = (!active || errors.length > 0 || elapsed > 8000) && rounded >= 99
+
+      if (!isReady) {
         rafRef.current = requestAnimationFrame(tick)
-      } else {
-        // Hold a beat, then initiate cinematic reveal & fade out
+      } else if (!hasCompletedRef.current) {
+        hasCompletedRef.current = true
+        setProgress(100)
+        setProgRaw(100)
+
         setTimeout(() => {
           setFadeOut(true)
           setLoaded(true)
-        }, 300)
+        }, 350)
+
         setTimeout(() => {
           setMounted(false)
         }, 1500)
@@ -72,7 +88,7 @@ export default function LoadingScreen() {
 
     rafRef.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafRef.current)
-  }, [setLoaded, setProgRaw])
+  }, [active, assetProgress, errors, setLoaded, setProgRaw])
 
   const stars = useMemo(() => makeStars(60), [])
 
