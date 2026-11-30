@@ -10,9 +10,6 @@ MAHADEV is an interactive 3D web experience dedicated to Lord Shiva, combining r
 
 Explore the cosmic universe, discover sacred elements, and experience Meditation Mode through an immersive interface.
 
-## Preview
-
-
 
 ## Features
 
